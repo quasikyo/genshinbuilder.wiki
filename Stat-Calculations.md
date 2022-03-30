@@ -67,3 +67,12 @@ Substats follow the pattern of using a level multiplier, but these are much simp
 ## Artifacts
 - [All Artifact Values](https://docs.google.com/spreadsheets/d/1sYQrV5Yp_QTVEKMLWquMu0mDgHhOO_Rh2LfcWdS_Eno)
   - [Main Stat Artifact Scaling](https://genshin-impact.fandom.com/wiki/Artifacts/Scaling)
+
+#### Main Stat
+`base * (1 + level * statMultiplier)`
+- `base`: the base value of the stat, stored in the database
+- `level`: the level of the artifact copy
+- `statMultiplier`: a multiplier that differs depending on artifact rarity and the stat type, stored in the database
+
+#### Substats
+Substats are calculated relatively simply; the database keeps a record of each increase, so calculating the total substat value is done just by summing up the values in the records.
