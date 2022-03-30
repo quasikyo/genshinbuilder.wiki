@@ -1,6 +1,36 @@
 ## Characters
 - [Character Scaling](https://genshin-impact.fandom.com/wiki/Level_Scaling/Character)
 
+#### Base Stats
+The base stats (HP, ATK, DEF) are calculated as:
+`base * levelMultiplier + ascensionValue * ascensionValueFactor`
+- `base`: the base value of the stat, stored in the database
+- `levelMultiplier`: level-specific multiplier, calculated according to linear/quadratic regression factors stored in the database
+- `ascensionValue`: a set value that gets added to the stat based on the character, stored in the database
+- `ascensionValueFactor`: a factor used to get the actual amount added to the stat based on the character's ascension, stored in the database
+  - ascension 0 -> `0`
+  - ascension 1 -> `38 / 182`
+  - ascension 2 -> `65 / 182`
+  - ascension 3 -> `101 / 182`
+  - ascension 4 -> `155 / 182`
+  - ascension 6 -> `1`
+
+Level multipliers are difficult not just because they change depending on the level (what leads to an increase per level), but also on the character rarity. The following list matches character rarity to the appropriate labels in [this data dump listing unrounded level multipliers](https://github.com/Dimbreath/GenshinData/blob/master/ExcelBinOutput/AvatarCurveExcelConfigData.json).
+- 4-star -> `GROW_CURVE_(HP|ATTACK)_S4`
+- 5-star -> `GROW_CURVE_(HP|ATTACK)_S5`
+
+#### Ascension Stat
+`ascensionBase * ascensionMultiplier`
+- `ascensionBase`: the base value of the character's ascension stat
+- `ascensionMultiplier`: increases the ascension stat based on the character's ascension
+  - ascension 0 -> `0`
+  - ascension 1 -> `0`
+  - ascension 2 -> `1`
+  - ascension 3 -> `2`
+  - ascension 4 -> `2`
+  - ascension 5 -> `3`
+  - ascension 6 -> `4`
+
 ## Weapons
 - [Detailed Weapon Scaling](https://genshin-impact.fandom.com/wiki/Level_Scaling/Weapon)
   - [Base ATK Simplified](https://genshin-impact.fandom.com/wiki/Weapons/Base_Attack_Scaling)
@@ -12,7 +42,7 @@
 - `levelMultiplier`: level-specific multiplier, calculated according to linear/quadratic regression factors stored in the database
 - `ascensionValue`: additional value to add based on rarity and ascension phase, specific values stored in database
 
-Level multipliers are difficult not just because they change depending on the level (what leads to an increase per level), but also on the weapon type. The following list matches weapon types to the appropriate labels in [this data dump](https://github.com/Dimbreath/GenshinData/blob/master/ExcelBinOutput/WeaponCurveExcelConfigData.json).
+Level multipliers are difficult not just because they change depending on the level (what leads to an increase per level), but also on the weapon type. The following list matches weapon types to the appropriate labels in [this data dump listing unrounded level multipliers](https://github.com/Dimbreath/GenshinData/blob/master/ExcelBinOutput/WeaponCurveExcelConfigData.json).
 - 23, 33, 39 -> `GROW_CURVE_ATTACK_101`
 - 38 -> `GROW_CURVE_ATTACK_104`
 - 40 -> `GROW_CURVE_ATTACK_102`
